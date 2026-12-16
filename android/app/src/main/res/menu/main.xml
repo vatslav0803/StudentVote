@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/menu_refresh" android:title="Оновити" app:showAsAction="never" />
+    <item android:id="@+id/menu_profile" android:title="Особистий кабінет" app:showAsAction="never" />
+    <item android:id="@+id/menu_receipt" android:title="Перевірити квитанцію" app:showAsAction="never" />
+    <item android:id="@+id/menu_admin" android:title="Панель адміністратора" android:visible="false" app:showAsAction="never" />
+    <item android:id="@+id/menu_commission" android:title="Виборча комісія" android:visible="false" app:showAsAction="never" />
+    <item android:id="@+id/menu_logout" android:title="Вийти" app:showAsAction="never" />
+</menu>

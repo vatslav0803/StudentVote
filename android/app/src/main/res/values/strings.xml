@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudentVote</string>
+    <string name="demo_warning">ДЕМОНСТРАЦІЙНА ІМІТАЦІЯ. Це не реальна ідентифікація через Дію чи BankID НБУ — лише навчальний сценарій для прототипу.</string>
+    <string name="ballot_warning">Голосування таємне. Після надсилання змінити вибір неможливо. Знімки екрана на цій сторінці заборонено.</string>
+    <string name="prototype_note">Навчальний прототип. Не призначений для офіційних виборів без аудиту та нормативного погодження.</string>
+</resources>
