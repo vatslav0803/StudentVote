@@ -1,0 +1,873 @@
+{
+ "info": {
+  "name": "StudentVote API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8080"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "challengeId",
+   "value": ""
+  },
+  {
+   "key": "code",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "1. Авторизація",
+   "item": [
+    {
+     "name": "Запит коду на пошту",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/auth/email/request",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "auth",
+        "email",
+        "request"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"student1@polissiauniver.edu.ua\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "const j = pm.response.json();",
+         "pm.collectionVariables.set('challengeId', j.challengeId);",
+         "if (j.demoCode) pm.collectionVariables.set('code', j.demoCode);",
+         "pm.test('200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Підтвердження коду",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/auth/email/verify",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "auth",
+        "email",
+        "verify"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{code}}\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "const j = pm.response.json();",
+         "pm.collectionVariables.set('token', j.token);",
+         "pm.test('token', () => pm.expect(j.token).to.be.a('string'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Сторонній домен → 400",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/auth/email/request",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "auth",
+        "email",
+        "request"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"student@gmail.com\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Дія (демо): тестові особи",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/auth/demo/DIIA_DEMO/identities",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "auth",
+        "demo",
+        "DIIA_DEMO",
+        "identities"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Вхід через Дію (демо)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/auth/demo/DIIA_DEMO",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "auth",
+        "demo",
+        "DIIA_DEMO"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"subject\": \"DIIA-DEMO-0001\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "const j = pm.response.json();",
+         "pm.collectionVariables.set('token', j.token);",
+         "pm.test('token', () => pm.expect(j.token).to.be.a('string'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Вхід через BankID (демо)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/auth/demo/BANKID_DEMO",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "auth",
+        "demo",
+        "BANKID_DEMO"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"subject\": \"BANKID-DEMO-0001\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "const j = pm.response.json();",
+         "pm.collectionVariables.set('token', j.token);",
+         "pm.test('token', () => pm.expect(j.token).to.be.a('string'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Вихід",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/auth/logout",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "auth",
+        "logout"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "2. Студент",
+   "item": [
+    {
+     "name": "Список голосувань",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/elections",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "elections"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Голосування з кандидатами",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/elections/1",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "elections",
+        "1"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Проголосувати",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/elections/1/vote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "elections",
+        "1",
+        "vote"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"candidateId\": 1\n}"
+      }
+     }
+    },
+    {
+     "name": "Повторний голос → 409",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/elections/1/vote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "elections",
+        "1",
+        "vote"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"candidateId\": 2\n}"
+      }
+     }
+    },
+    {
+     "name": "Перевірка квитанції",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/ballots/verify",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "ballots",
+        "verify"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"receipt\": \"XXXX-XXXX-XXXX\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Особистий кабінет",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/me",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "me"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Результати (завершене)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/elections/3/results",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "elections",
+        "3",
+        "results"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Протокол CSV",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/elections/3/protocol.csv",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "elections",
+        "3",
+        "protocol.csv"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Протокол PDF",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/elections/3/protocol.pdf",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "elections",
+        "3",
+        "protocol.pdf"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "3. Адміністратор (увійдіть як admin@...)",
+   "item": [
+    {
+     "name": "Створити голосування",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/elections",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "elections"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"title\": \"Нові вибори\",\n  \"description\": \"Опис\",\n  \"startsAt\": \"2027-01-10T08:00:00Z\",\n  \"endsAt\": \"2027-01-12T18:00:00Z\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Додати кандидата",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/elections/4/candidates",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "elections",
+        "4",
+        "candidates"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fullName\": \"Іван Іваненко\",\n  \"program\": \"Програма\",\n  \"studentEmail\": \"\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Реєстр: усі активні студенти",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/elections/4/registry",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "elections",
+        "4",
+        "registry"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"allActiveStudents\": true\n}"
+      }
+     }
+    },
+    {
+     "name": "Реєстр: перегляд",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/elections/4/registry",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "elections",
+        "4",
+        "registry"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Оприлюднити",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/elections/4/open",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "elections",
+        "4",
+        "open"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Завершити достроково",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/elections/1/close",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "elections",
+        "1",
+        "close"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Опублікувати результати",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/elections/1/publish",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "elections",
+        "1",
+        "publish"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Призначити ролі",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/admin/roles",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "admin",
+        "roles"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"student2@polissiauniver.edu.ua\",\n  \"roles\": [\n    \"COMMISSION\"\n  ]\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "4. Виборча комісія (увійдіть як komisiya@...)",
+   "item": [
+    {
+     "name": "Журнал аудиту",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/commission/audit",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "commission",
+        "audit"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Перевірка цілісності журналу",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/commission/audit/verify",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "commission",
+        "audit",
+        "verify"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Протокол голосування",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/commission/elections/3/protocol",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "commission",
+        "elections",
+        "3",
+        "protocol"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
