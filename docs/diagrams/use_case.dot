@@ -1,0 +1,17 @@
+digraph G { graph [rankdir=LR, dpi=200, fontname="Liberation Sans", nodesep=0.25, ranksep=1.1];
+node [fontname="Liberation Sans", fontsize=12]; edge [arrowsize=0.7, fontname="Liberation Sans", fontsize=10];
+st [shape=none, label="«актор»\nСтудент", fontsize=13]; ca [shape=none, label="«актор»\nКандидат", fontsize=13];
+ad [shape=none, label="«актор»\nАдміністратор", fontsize=13]; co [shape=none, label="«актор»\nВиборча комісія", fontsize=13];
+subgraph cluster_s { label="Система StudentVote"; fontsize=14; style=rounded;
+ node [shape=ellipse, style=filled, fillcolor="#EEF3FA", color="#1F4E8C"];
+ u1 [label="Увійти через\nуніверситетську пошту"]; u2 [label="Увійти через Дію /\nBankID (демо-імітація)"];
+ u3 [label="Переглянути голосування\nі кандидатів"]; u4 [label="Проголосувати\n(один раз)"]; u5 [label="Перевірити квитанцію\n(врахування голосу)"];
+ u6 [label="Переглянути результати\nі протокол"]; u7 [label="Особистий кабінет:\nстатус та історія участі"];
+ u8 [label="Подати / змінити\nпередвиборчу програму"];
+ u9 [label="Створити голосування,\nстроки, кандидатів"]; u10 [label="Керувати реєстром\nвиборців"]; u11 [label="Оприлюднити / завершити /\nопублікувати результати"];
+ u12 [label="Перевірити журнал\nаудиту"]; u13 [label="Перевірити протокол\n(контрольна сума)"]; }
+st -> {u1 u2 u3 u4 u5 u6 u7} [arrowhead=none];
+ca -> {u8 u6} [arrowhead=none]; ca -> st [arrowhead=onormal, style=solid, label="узагальнення"];
+ad -> {u9 u10 u11} [arrowhead=none]; co -> {u12 u13} [arrowhead=none];
+u4 -> u3 [style=dashed, label="«include»", arrowhead=vee];
+}

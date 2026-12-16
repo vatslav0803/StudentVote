@@ -1,0 +1,18 @@
+digraph G { graph [rankdir=TB, dpi=200, fontname="Liberation Sans", nodesep=0.4, ranksep=0.5, compound=true];
+node [fontname="Liberation Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor=white]; edge [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+subgraph cluster_m { label="Мобільний клієнт (Android, Java)"; style=rounded; color="#1F4E8C"; fontsize=12;
+ ui [label="Екрани (Activities):\nвхід, голосування, бюлетень,\nрезультати, кабінет,\nадмін-панель, комісія"];
+ api [label="ApiClient\n(HttpURLConnection + JSON)"]; ses [label="Session\nEncryptedSharedPreferences\n(ключ у Android Keystore)"];
+ ui -> api; ui -> ses; }
+subgraph cluster_s { label="Сервер (Java 17, Spring Boot 3, REST API)"; style=rounded; color="#1F4E8C"; fontsize=12;
+ sec [label="Spring Security\nTokenAuthenticationFilter\n(ролі: STUDENT, CANDIDATE,\nADMIN, COMMISSION)"];
+ ctl [label="Контролери REST\n/api/auth, /api/elections,\n/api/admin, /api/commission"];
+ svc [label="Сервіси:\nAuthService, ElectionService,\nVotingService, ResultService,\nAuditService"];
+ idp [label="Провайдери ідентифікації:\nEMAIL (OTP)\nDIIA_DEMO, BANKID_DEMO\n(імітатори)", fillcolor="#FFF4D6"];
+ rep [label="Spring Data JPA\nрепозиторії"];
+ sec -> ctl -> svc -> rep; svc -> idp; }
+db [label="PostgreSQL 16\n(Flyway-міграції)", shape=cylinder, fillcolor="#EEF3FA"];
+mail [label="SMTP університету\n(коди входу)"]; gov [label="Дія.Підпис / BankID НБУ\n(OpenID Connect через\nуповноваженого постачальника)", style="rounded,dashed"];
+api -> sec [label="HTTPS / TLS\nBearer-токен", lhead=cluster_s];
+rep -> db [label="JDBC"]; svc -> mail [style=dashed, label="у прототипі —\nжурнал"]; idp -> gov [style=dashed, label="майбутня\nінтеграція"];
+}

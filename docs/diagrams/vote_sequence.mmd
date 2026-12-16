@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor S as Студент
+    participant A as Android: BallotActivity
+    participant F as TokenAuthenticationFilter
+    participant V as VotingService
+    participant DB as PostgreSQL
+    S->>A: Обирає кандидата, підтверджує
+    A->>F: POST /api/elections/{id}/vote (Bearer, candidateId)
+    F->>F: SHA-256(токен) → сесія → студент, ролі
+    F->>V: vote(user, electionId, candidateId)
+    V->>DB: фаза ACTIVE? студент активний? є в реєстрі? кандидат з цього бюлетеня?
+    alt порушено умову
+        V-->>A: 403 / 409 / 400 + пояснення
+    else умови виконано
+        V->>DB: BEGIN → INSERT participations(election_id, student_id, voted_at)
+        alt такий рядок уже є (повторний голос)
+            DB-->>V: порушення PRIMARY KEY → ROLLBACK
+            V-->>A: 409 «Ви вже проголосували»
+        else перший голос
+            V->>DB: INSERT ballots(uuid, election_id, candidate_id, sha256(квитанція)) → COMMIT
+            V-->>A: 200 {receipt: XXXX-XXXX-XXXX}
+            A-->>S: Квитанція (вибір на екрані очищено)
+        end
+    end

@@ -1,0 +1,7 @@
+digraph G { graph [rankdir=LR, dpi=200, fontname="Liberation Sans"]; node [fontname="Liberation Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#EEF3FA"]; edge [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+s [shape=circle, label="", width=0.2, style=filled, fillcolor=black];
+D [label="DRAFT\n(чернетка)"]; U [label="UPCOMING\n(заплановано)"]; A [label="ACTIVE\n(голосування триває)"]; F [label="FINISHED\n(завершено, підрахунок)"]; P [label="Результати\nоприлюднено"];
+e [shape=doublecircle, label="", width=0.15, style=filled, fillcolor=black];
+s -> D [label="адмін створює"]; D -> U [label="open: ≥2 кандидати,\nреєстр не порожній"];
+U -> A [label="настав\nstarts_at"]; A -> F [label="настав ends_at\nабо close"]; F -> P [label="publish"]; P -> e;
+}
