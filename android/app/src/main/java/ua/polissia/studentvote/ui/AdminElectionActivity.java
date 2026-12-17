@@ -91,6 +91,62 @@ public class AdminElectionActivity extends BaseActivity {
         });
     }
 
+    // ------------------------------------------------------------------ редагування
+    /** Зміна назви, опису й строків — лише для чернетки та запланованого голосування (сервер перевіряє теж). */
+    private void renderEditForm(JSONObject summary) {
+        LinearLayout c = content();
+        c.removeAllViews();
+        title(c, "Редагування голосування");
+        EditText title = field(c, "Назва", false);
+        title.setText(summary.optString("title"));
+        EditText description = field(c, "Опис і правила", true);
+        String d = summary.optString("description");
+        description.setText("null".equals(d) ? "" : d);
+        try {
+            start = ZonedDateTime.ofInstant(Instant.parse(summary.optString("startsAt")), KYIV);
+            end = ZonedDateTime.ofInstant(Instant.parse(summary.optString("endsAt")), KYIV);
+        } catch (Exception ignored) {
+            // залишаємо значення за замовчуванням
+        }
+        TextView startView = body(c, "");
+        TextView endView = body(c, "");
+        Runnable refresh = () -> {
+            startView.setText("Початок: " + Formats.dateTime(start.toInstant().toString()));
+            endView.setText("Завершення: " + Formats.dateTime(end.toInstant().toString()));
+        };
+        refresh.run();
+        outlinedButton(c, "Змінити початок", v -> pick(start, z -> { start = z; refresh.run(); }));
+        outlinedButton(c, "Змінити завершення", v -> pick(end, z -> { end = z; refresh.run(); }));
+        button(c, "Зберегти зміни", v -> {
+            if (title.getText().toString().trim().isEmpty()) {
+                title.setError("Вкажіть назву");
+                return;
+            }
+            if (!end.isAfter(start)) {
+                toast("Завершення має бути пізніше за початок");
+                return;
+            }
+            try {
+                JSONObject body = new JSONObject()
+                        .put("title", title.getText().toString().trim())
+                        .put("description", description.getText().toString().trim())
+                        .put("startsAt", start.toInstant().toString())
+                        .put("endsAt", end.toInstant().toString());
+                showProgress(true);
+                api.put("api/admin/elections/" + electionId, body, new Ok<JSONObject>() {
+                    @Override
+                    public void onSuccess(JSONObject r) {
+                        toast("Зміни збережено");
+                        load();
+                    }
+                });
+            } catch (Exception e) {
+                showError(new ApiException(0, "CLIENT", e.getMessage()));
+            }
+        });
+        outlinedButton(c, "Скасувати", v -> load());
+    }
+
     private interface OnPicked {
         void picked(ZonedDateTime value);
     }
@@ -131,6 +187,9 @@ public class AdminElectionActivity extends BaseActivity {
 
         title(c, s.optString("title"));
         muted(c, Formats.phase(phase) + " · " + Formats.period(s.optString("startsAt"), s.optString("endsAt")));
+        if (editable) {
+            outlinedButton(c, "Змінити назву, опис і терміни", v -> renderEditForm(s));
+        }
 
         section(c, "Кандидати / варіанти (" + candidates.length() + ")");
         for (int i = 0; i < candidates.length(); i++) {
