@@ -1,9 +1,6 @@
 {
   "name": "StudentVote server (Spring Boot + PostgreSQL)",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": { "label": "StudentVote API", "onAutoForward": "notify" }
