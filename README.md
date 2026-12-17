@@ -128,10 +128,4 @@ cd android && ./gradlew testDebugUnitTest          # модульні тести
 | `/api/commission/**` | COMMISSION | аудит і протоколи |
 | `/api/candidate/**` | CANDIDATE | редагування власної програми |
 
-## Запуск сервера в GitHub Codespaces (без встановлення на ПК)
 
-1. На сторінці репозиторію: **Code → Codespaces → Create codespace on main**.
-2. Codespace сам виконає `docker compose up -d --build` (перший запуск ~3–5 хв).
-3. Вкладка **Ports** → порт **8080** → правою кнопкою → **Port Visibility → Public**.
-4. Скопіюйте URL вигляду `https://<назва>-8080.app.github.dev/` і введіть його в застосунку: **Налаштування сервера**.
-5. Перевірка: відкрийте цей URL у браузері, сервер має відповідати. Після показу — **Stop codespace**.
