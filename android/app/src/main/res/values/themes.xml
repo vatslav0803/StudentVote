@@ -12,4 +12,11 @@
     <style name="Muted" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">@color/muted</item>
     </style>
+    <!-- Випадаюче меню в панелі: темний текст на світлому фоні (інакше успадковує білий) -->
+    <style name="PopupMenuTheme" parent="ThemeOverlay.Material3.Light">
+        <item name="android:textColorPrimary">#1B1F24</item>
+        <item name="android:textColorSecondary">#4A5560</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#1B1F24</item>
+    </style>
 </resources>
