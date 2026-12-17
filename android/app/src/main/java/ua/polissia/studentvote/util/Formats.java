@@ -7,7 +7,7 @@ import java.util.Locale;
 
 /** Форматування дат і назв статусів (чиста Java — покрито модульними тестами). */
 public final class Formats {
-    private static final ZoneId KYIV = ZoneId.of("Europe/Kyiv");
+    private static final ZoneId KYIV = ZoneId.of("Europe/Kiev");
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm").withZone(KYIV);
 
     private Formats() {

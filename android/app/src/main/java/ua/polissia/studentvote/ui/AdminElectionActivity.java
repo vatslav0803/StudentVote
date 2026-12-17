@@ -29,7 +29,7 @@ import ua.polissia.studentvote.util.Formats;
  * оприлюднення, дострокове завершення, публікація результатів.
  */
 public class AdminElectionActivity extends BaseActivity {
-    private static final ZoneId KYIV = ZoneId.of("Europe/Kyiv");
+    private static final ZoneId KYIV = ZoneId.of("Europe/Kiev");
     private long electionId;
     private ZonedDateTime start = ZonedDateTime.now(KYIV).plusHours(1).truncatedTo(ChronoUnit.HOURS);
     private ZonedDateTime end = start.plusDays(1);
